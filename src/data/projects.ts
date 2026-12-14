@@ -35,7 +35,7 @@ export interface CoverLetterVariant {
 
 export const PROFILE = {
   name: 'Ehsan Bashir',
-  kicker: 'WordPress Developer · Team Lead · Istanbul, Türkiye',
+  kicker: 'WordPress Developer · Team Lead',
   headline: 'WordPress architecture and hands-on engineering leadership.',
   lead:
     'I build, scale, and maintain custom WordPress websites and WooCommerce stores. Since 2012, I have delivered over 100 production web properties featuring custom themes, bespoke plugins, and API integrations while leading engineering teams of up to six developers.',

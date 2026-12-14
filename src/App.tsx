@@ -28,7 +28,7 @@ export default function App() {
       <footer className="border-t border-[#DCE2DE] bg-white py-8 print:hidden">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 text-xs text-[#4B5A54] sm:flex-row sm:items-center">
           <p>
-            Ehsan Bashir · WordPress Developer &amp; Team Lead · Istanbul, Türkiye
+            Ehsan Bashir · WordPress Developer &amp; Team Lead
           </p>
           <div className="flex items-center gap-6">
             <a href="#featured-work" className="hover:text-[#111F1B] hover:underline underline-offset-4">
