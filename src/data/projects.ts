@@ -16,7 +16,7 @@ export interface ProjectItem {
   summary?: string;
   engineeringFocus?: string;
   deliverables?: string[];
-  imagePath?: string;
+  screenshotPath?: string;
 }
 
 export interface CoverLetterVariant {
@@ -113,7 +113,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       'Mobile-first checkout flow & cart performance tuning',
       'Custom editorial merchandising templates',
     ],
-    imagePath: '/src/assets/images/featured_koru_lifestyle_1796762958064.jpg',
+    screenshotPath: '/screenshots/koru-lifestyle.jpg',
   },
   {
     id: 'pluspuu',
@@ -130,7 +130,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       'High-resolution project galleries & lazy media loading',
       'Multilingual-ready service & consultation routing',
     ],
-    imagePath: '/src/assets/images/featured_pluspuu_1796762958538.jpg',
+    screenshotPath: '/screenshots/pluspuu.jpg',
   },
   {
     id: 'washx',
@@ -147,7 +147,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       'Local service-area landing architecture',
       'Speed-optimized mobile conversion funnel',
     ],
-    imagePath: '/src/assets/images/featured_washx_1796762958728.jpg',
+    screenshotPath: '/screenshots/washx.jpg',
   },
   {
     id: 'dobravila',
@@ -164,7 +164,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       'Custom product archive layouts & quick-browse controls',
       'Reliable order workflow & ongoing maintenance',
     ],
-    imagePath: '/src/assets/images/featured_dobravila_1796762958926.jpg',
+    screenshotPath: '/screenshots/dobravila.jpg',
   },
   {
     id: 'easy-import-auto',
@@ -181,6 +181,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       'Structured vehicle import inquiry & documentation forms',
       'Lead-capture integration & technical SEO structure',
     ],
+    screenshotPath: '/screenshots/easy-import-auto.jpg',
   },
   {
     id: 'volo-booking',
@@ -197,7 +198,7 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
       'Third-party booking API & inquiry endpoint integration',
       'Responsive cross-device user journey',
     ],
-    imagePath: '/src/assets/images/featured_volo_booking_1796762959858.jpg',
+    screenshotPath: '/screenshots/volo-booking.jpg',
   },
 ];
 
@@ -209,6 +210,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'thepoolfactory.com',
     url: 'https://www.thepoolfactory.com/',
     sector: 'Stores & food',
+    screenshotPath: '/screenshots/the-pool-factory.jpg',
   },
   {
     id: 'grilled-town',
@@ -216,6 +218,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'grilledtown.com',
     url: 'https://grilledtown.com/',
     sector: 'Stores & food',
+    screenshotPath: '/screenshots/grilled-town.jpg',
   },
   {
     id: 'backyard-dreams',
@@ -223,6 +226,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'backyard-dreams.com',
     url: 'https://backyard-dreams.com/',
     sector: 'Stores & food',
+    screenshotPath: '/screenshots/backyard-dreams.jpg',
   },
   {
     id: 'groomarts',
@@ -230,6 +234,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'groomarts.shop',
     url: 'https://groomarts.shop/',
     sector: 'Stores & food',
+    screenshotPath: '/screenshots/groomarts.jpg',
   },
   {
     id: 'ahipoki',
@@ -237,6 +242,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'ahipokibowl.com',
     url: 'https://www.ahipokibowl.com/',
     sector: 'Stores & food',
+    screenshotPath: '/screenshots/ahipoki.jpg',
   },
   {
     id: 'styertowne-bakery',
@@ -244,6 +250,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'styertownebakery.com',
     url: 'https://styertownebakery.com/',
     sector: 'Stores & food',
+    screenshotPath: '/screenshots/styertowne-bakery.jpg',
   },
   {
     id: 'the-nutrition-store',
@@ -251,6 +258,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'thenutrition.store',
     url: 'https://thenutrition.store/',
     sector: 'Stores & food',
+    screenshotPath: '/screenshots/the-nutrition-store.jpg',
   },
 
   // Business & industry (10)
@@ -260,6 +268,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'phxequip.com',
     url: 'https://www.phxequip.com/',
     sector: 'Business & industry',
+    screenshotPath: '/screenshots/phoenix-equipment.jpg',
   },
   {
     id: 'hwwa-consulting',
@@ -274,6 +283,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'thesafetyconsort.com',
     url: 'https://thesafetyconsort.com/',
     sector: 'Business & industry',
+    screenshotPath: '/screenshots/the-safety-consortium.jpg',
   },
   {
     id: 'catredox',
@@ -281,6 +291,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'catredox.com',
     url: 'https://catredox.com/',
     sector: 'Business & industry',
+    screenshotPath: '/screenshots/catredox.jpg',
   },
   {
     id: 'iva-paralegal',
@@ -288,6 +299,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'ivaparalegal.com',
     url: 'https://ivaparalegal.com/',
     sector: 'Business & industry',
+    screenshotPath: '/screenshots/iva-paralegal.jpg',
   },
   {
     id: 'integrated-id-systems',
@@ -295,6 +307,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'integratedid.com',
     url: 'https://integratedid.com/',
     sector: 'Business & industry',
+    screenshotPath: '/screenshots/integrated-id-systems.jpg',
   },
   {
     id: 'klass-insurance',
@@ -302,6 +315,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'klassinsurance.com',
     url: 'https://klassinsurance.com/',
     sector: 'Business & industry',
+    screenshotPath: '/screenshots/klass-insurance.jpg',
   },
   {
     id: 'the-csc-group',
@@ -309,6 +323,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'thecscgrp.com',
     url: 'https://thecscgrp.com/',
     sector: 'Business & industry',
+    screenshotPath: '/screenshots/the-csc-group.jpg',
   },
   {
     id: 'we-buy-cre-notes',
@@ -316,6 +331,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'webuycrenotes.com',
     url: 'https://webuycrenotes.com/',
     sector: 'Business & industry',
+    screenshotPath: '/screenshots/we-buy-cre-notes.jpg',
   },
   {
     id: 'live-prop-firm-trading',
@@ -323,6 +339,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'livepropfirmtrading.com',
     url: 'https://livepropfirmtrading.com/',
     sector: 'Business & industry',
+    screenshotPath: '/screenshots/live-prop-firm-trading.jpg',
   },
 
   // Health & education (6)
@@ -332,6 +349,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'prestigephysio.ca',
     url: 'https://www.prestigephysio.ca/',
     sector: 'Health & education',
+    screenshotPath: '/screenshots/prestige-physiotherapy.jpg',
   },
   {
     id: 'health-coach-katherine',
@@ -339,6 +357,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'healthcoachkatherine.com',
     url: 'https://healthcoachkatherine.com/',
     sector: 'Health & education',
+    screenshotPath: '/screenshots/health-coach-katherine.jpg',
   },
   {
     id: 'institut-lipofilling-paris',
@@ -353,6 +372,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'pedshousecalls.com',
     url: 'https://pedshousecalls.com/',
     sector: 'Health & education',
+    screenshotPath: '/screenshots/pediatric-housecalls.jpg',
   },
   {
     id: 'med-aesthetics-miami',
@@ -360,6 +380,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'medaestheticsmiami.com',
     url: 'https://www.medaestheticsmiami.com/',
     sector: 'Health & education',
+    screenshotPath: '/screenshots/med-aesthetics-miami.jpg',
   },
   {
     id: 'cary-learning-academy',
@@ -367,6 +388,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'cla-nc.org',
     url: 'https://cla-nc.org/en/',
     sector: 'Health & education',
+    screenshotPath: '/screenshots/cary-learning-academy.jpg',
   },
 
   // Home & local services (8)
@@ -376,6 +398,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'airco-man.nl',
     url: 'https://airco-man.nl/',
     sector: 'Home & local services',
+    screenshotPath: '/screenshots/airco-man.jpg',
   },
   {
     id: 'blue-diamond-pools',
@@ -383,6 +406,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'bluediamondpools.com',
     url: 'https://bluediamondpools.com/',
     sector: 'Home & local services',
+    screenshotPath: '/screenshots/blue-diamond-pools.jpg',
   },
   {
     id: 'sharkey-pools',
@@ -390,6 +414,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'sharkeypools.com',
     url: 'https://sharkeypools.com/',
     sector: 'Home & local services',
+    screenshotPath: '/screenshots/sharkey-pools.jpg',
   },
   {
     id: 'restoration-connection',
@@ -397,6 +422,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'restoration-connection.com',
     url: 'https://www.restoration-connection.com/',
     sector: 'Home & local services',
+    screenshotPath: '/screenshots/restoration-connection.jpg',
   },
   {
     id: 'duckbox-dumpsters',
@@ -404,6 +430,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'duckboxdumpsters.com',
     url: 'https://www.duckboxdumpsters.com/',
     sector: 'Home & local services',
+    screenshotPath: '/screenshots/duckbox-dumpsters.jpg',
   },
   {
     id: 'soma-construction',
@@ -411,6 +438,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'somaconstruction.biz',
     url: 'https://somaconstruction.biz/',
     sector: 'Home & local services',
+    screenshotPath: '/screenshots/soma-construction.jpg',
   },
   {
     id: 'moto-elite-nb',
@@ -418,6 +446,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'motoelitenb.ca',
     url: 'https://motoelitenb.ca/',
     sector: 'Home & local services',
+    screenshotPath: '/screenshots/moto-elite-nb.jpg',
   },
   {
     id: 'cc-platinum',
@@ -425,6 +454,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'candcplatinum.com',
     url: 'https://candcplatinum.com/',
     sector: 'Home & local services',
+    screenshotPath: '/screenshots/cc-platinum.jpg',
   },
 
   // Creative, travel & events (11)
@@ -434,6 +464,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'bonadea.online',
     url: 'https://bonadea.online/',
     sector: 'Creative, travel & events',
+    screenshotPath: '/screenshots/bonadea.jpg',
   },
   {
     id: 'matt-zemon',
@@ -441,6 +472,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'mattzemon.com',
     url: 'https://www.mattzemon.com/',
     sector: 'Creative, travel & events',
+    screenshotPath: '/screenshots/matt-zemon.jpg',
   },
   {
     id: 'le-cube-vr',
@@ -455,6 +487,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'oynk.co.uk',
     url: 'https://oynk.co.uk/',
     sector: 'Creative, travel & events',
+    screenshotPath: '/screenshots/oynk.jpg',
   },
   {
     id: 'fraktalia-studios',
@@ -469,6 +502,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'kathos.agency',
     url: 'https://www.kathos.agency/',
     sector: 'Creative, travel & events',
+    screenshotPath: '/screenshots/kathos-agency.jpg',
   },
   {
     id: 'brinkman-fotografie',
@@ -476,6 +510,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'brinkmanfotografie.nl',
     url: 'https://www.brinkmanfotografie.nl/',
     sector: 'Creative, travel & events',
+    screenshotPath: '/screenshots/brinkman-fotografie.jpg',
   },
   {
     id: 'gus-newport-project',
@@ -483,6 +518,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'gusnewport.com',
     url: 'https://gusnewport.com/',
     sector: 'Creative, travel & events',
+    screenshotPath: '/screenshots/gus-newport-project.jpg',
   },
   {
     id: 'loving-maldivas',
@@ -490,6 +526,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'lovingmaldivas.es',
     url: 'https://lovingmaldivas.es/',
     sector: 'Creative, travel & events',
+    screenshotPath: '/screenshots/loving-maldivas.jpg',
   },
   {
     id: 'spooky-pinball',
@@ -497,6 +534,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'spookypinball.com',
     url: 'https://www.spookypinball.com/',
     sector: 'Creative, travel & events',
+    screenshotPath: '/screenshots/spooky-pinball.jpg',
   },
   {
     id: 'everything-eventful',
@@ -504,6 +542,7 @@ export const DIRECTORY_PROJECTS: ProjectItem[] = [
     domain: 'everythingeventfulllc.com',
     url: 'https://everythingeventfulllc.com/',
     sector: 'Creative, travel & events',
+    screenshotPath: '/screenshots/everything-eventful.jpg',
   },
 ];
 

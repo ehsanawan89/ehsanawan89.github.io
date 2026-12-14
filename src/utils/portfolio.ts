@@ -115,3 +115,45 @@ export function validateInquiryForm(input: InquiryFormInput): {
     errors,
   };
 }
+
+export function getAdjacentProjects(
+  projects: ProjectItem[],
+  currentId: string
+): { previous: ProjectItem | null; next: ProjectItem | null } {
+  if (projects.length <= 1) {
+    return { previous: null, next: null };
+  }
+
+  const index = projects.findIndex((item) => item.id === currentId);
+  if (index === -1) {
+    return { previous: null, next: null };
+  }
+
+  const previousIndex = (index - 1 + projects.length) % projects.length;
+  const nextIndex = (index + 1) % projects.length;
+
+  return {
+    previous: projects[previousIndex],
+    next: projects[nextIndex],
+  };
+}
+
+export function getProjectDescription(project: ProjectItem): string {
+  if (project.summary) {
+    return project.summary;
+  }
+
+  switch (project.sector) {
+    case 'Stores & food':
+      return `Live commercial storefront and online ordering build for ${project.name} (${project.domain}).`;
+    case 'Business & industry':
+      return `Production corporate and B2B service website engineered for ${project.name} (${project.domain}).`;
+    case 'Health & education':
+      return `Patient and student-focused WordPress web platform built for ${project.name} (${project.domain}).`;
+    case 'Home & local services':
+      return `Lead-generation and local service booking website built for ${project.name} (${project.domain}).`;
+    case 'Creative, travel & events':
+      return `Editorial brand showcase and booking website delivered for ${project.name} (${project.domain}).`;
+  }
+}
+

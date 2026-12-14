@@ -7,9 +7,9 @@ interface HeaderProps {
 
 const NAV_LINKS = [
   { label: 'Featured Work', href: '#featured-work' },
+  { label: 'My Projects', href: '#directory' },
   { label: 'Cover Letter', href: '#cover-letter' },
   { label: 'Capabilities', href: '#capabilities' },
-  { label: 'My Projects', href: '#directory' },
 ];
 
 export function Header({ onNavigate }: HeaderProps) {

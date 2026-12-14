@@ -9,21 +9,27 @@ import {
 import {
   filterProjects,
   formatCoverLetterText,
+  getAdjacentProjects,
+  getProjectDescription,
   getSectorCounts,
   groupProjectsBySector,
   validateInquiryForm,
 } from './portfolio';
 
-test('portfolio dataset preserves all 48 live projects with unique domains', () => {
+test('portfolio dataset preserves all live projects with unique domains and captured screenshots', () => {
   assert.equal(FEATURED_PROJECTS.length, 6);
   assert.equal(DIRECTORY_PROJECTS.length, 42);
   assert.equal(ALL_PROJECTS.length, 48);
 
   const uniqueDomains = new Set(ALL_PROJECTS.map((p) => p.domain.toLowerCase()));
   assert.equal(uniqueDomains.size, 48);
+
+  const withScreenshots = ALL_PROJECTS.filter((p) => Boolean(p.screenshotPath));
+  assert.ok(withScreenshots.length >= 40);
+  assert.ok(FEATURED_PROJECTS.every((p) => Boolean(p.screenshotPath)));
 });
 
-test('getSectorCounts matches 48 total and 6 featured projects', () => {
+test('getSectorCounts matches total and featured project counts', () => {
   const counts = getSectorCounts(ALL_PROJECTS);
   assert.equal(counts.All, 48);
   assert.equal(counts.Featured, 6);
@@ -86,4 +92,24 @@ test('validateInquiryForm rejects empty or invalid inputs and accepts valid subm
   });
   assert.equal(validResult.valid, true);
   assert.deepEqual(validResult.errors, {});
+});
+
+test('getAdjacentProjects wraps cleanly across the project catalog', () => {
+  const first = getAdjacentProjects(ALL_PROJECTS, ALL_PROJECTS[0].id);
+  assert.equal(first.previous?.id, ALL_PROJECTS[ALL_PROJECTS.length - 1].id);
+  assert.equal(first.next?.id, ALL_PROJECTS[1].id);
+
+  const missing = getAdjacentProjects(ALL_PROJECTS, 'nonexistent-id');
+  assert.equal(missing.previous, null);
+  assert.equal(missing.next, null);
+});
+
+test('getProjectDescription returns custom summary or honest sector summary', () => {
+  assert.equal(
+    getProjectDescription(FEATURED_PROJECTS[0]),
+    FEATURED_PROJECTS[0].summary
+  );
+  const directoryDescription = getProjectDescription(DIRECTORY_PROJECTS[0]);
+  assert.ok(directoryDescription.includes(DIRECTORY_PROJECTS[0].name));
+  assert.ok(directoryDescription.includes(DIRECTORY_PROJECTS[0].domain));
 });

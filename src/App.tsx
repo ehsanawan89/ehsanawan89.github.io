@@ -18,10 +18,10 @@ export default function App() {
 
       <main>
         <HeroSection onSelectProject={setSelectedProject} />
-        <CoverLetterSection />
-        <CapabilitiesSection />
         <FeaturedWorkSection onSelectProject={setSelectedProject} />
         <ProjectDirectorySection onSelectProject={setSelectedProject} />
+        <CoverLetterSection />
+        <CapabilitiesSection />
         <ContactSection />
       </main>
 
@@ -31,14 +31,14 @@ export default function App() {
             Ehsan Bashir · WordPress Developer &amp; Team Lead · Istanbul, Türkiye
           </p>
           <div className="flex items-center gap-6">
-            <a href="#cover-letter" className="hover:text-[#111F1B] hover:underline underline-offset-4">
-              Cover Letter
-            </a>
             <a href="#featured-work" className="hover:text-[#111F1B] hover:underline underline-offset-4">
               Featured Work
             </a>
             <a href="#directory" className="hover:text-[#111F1B] hover:underline underline-offset-4">
               My Projects
+            </a>
+            <a href="#cover-letter" className="hover:text-[#111F1B] hover:underline underline-offset-4">
+              Cover Letter
             </a>
           </div>
         </div>
@@ -46,6 +46,7 @@ export default function App() {
 
       <ProjectDetailModal
         project={selectedProject}
+        onSelectProject={setSelectedProject}
         onClose={() => setSelectedProject(null)}
       />
     </div>
