@@ -116,6 +116,64 @@ export function validateInquiryForm(input: InquiryFormInput): {
   };
 }
 
+export const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xjyrwjrw';
+
+export interface FormspreePayload {
+  name: string;
+  email: string;
+  _replyto: string;
+  _subject: string;
+  engagementType: string;
+  message: string;
+  _gotcha: string;
+}
+
+export function buildFormspreePayload(
+  input: InquiryFormInput & { gotcha?: string }
+): FormspreePayload {
+  const trimmedName = input.name.trim();
+  const trimmedEmail = input.email.trim();
+  const trimmedMessage = input.message.trim();
+
+  return {
+    name: trimmedName,
+    email: trimmedEmail,
+    _replyto: trimmedEmail,
+    _subject: `Portfolio Inquiry: ${input.engagementType} — ${trimmedName}`,
+    engagementType: input.engagementType,
+    message: trimmedMessage,
+    _gotcha: input.gotcha ?? '',
+  };
+}
+
+export function parseFormspreeError(status: number, body: unknown): string {
+  if (body && typeof body === 'object') {
+    const record = body as {
+      error?: unknown;
+      errors?: Array<{ field?: unknown; message?: unknown }>;
+    };
+
+    if (Array.isArray(record.errors) && record.errors.length > 0) {
+      const messages = record.errors
+        .map((item) => (typeof item?.message === 'string' ? item.message.trim() : ''))
+        .filter(Boolean);
+      if (messages.length > 0) {
+        return messages.join(' ');
+      }
+    }
+
+    if (typeof record.error === 'string' && record.error.trim()) {
+      return record.error.trim();
+    }
+  }
+
+  if (status === 429) {
+    return 'Too many inquiries sent recently. Please wait a moment and try again.';
+  }
+
+  return 'Unable to send your inquiry right now. Please try again in a moment.';
+}
+
 export function getAdjacentProjects(
   projects: ProjectItem[],
   currentId: string

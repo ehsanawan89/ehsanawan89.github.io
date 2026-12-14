@@ -7,12 +7,15 @@ import {
   FEATURED_PROJECTS,
 } from '../data/projects';
 import {
+  buildFormspreePayload,
   filterProjects,
+  FORMSPREE_ENDPOINT,
   formatCoverLetterText,
   getAdjacentProjects,
   getProjectDescription,
   getSectorCounts,
   groupProjectsBySector,
+  parseFormspreeError,
   validateInquiryForm,
 } from './portfolio';
 
@@ -112,4 +115,41 @@ test('getProjectDescription returns custom summary or honest sector summary', ()
   const directoryDescription = getProjectDescription(DIRECTORY_PROJECTS[0]);
   assert.ok(directoryDescription.includes(DIRECTORY_PROJECTS[0].name));
   assert.ok(directoryDescription.includes(DIRECTORY_PROJECTS[0].domain));
+});
+
+test('buildFormspreePayload formats trimmed fields, _replyto, _subject, and honeypot', () => {
+  assert.equal(FORMSPREE_ENDPOINT, 'https://formspree.io/f/xjyrwjrw');
+  const payload = buildFormspreePayload({
+    name: '  Alex Morgan  ',
+    email: '  alex@agency.co  ',
+    engagementType: 'WordPress Engineering Team Lead Role',
+    message: '  Looking for a Team Lead for our WooCommerce platform.  ',
+    gotcha: '',
+  });
+
+  assert.equal(payload.name, 'Alex Morgan');
+  assert.equal(payload.email, 'alex@agency.co');
+  assert.equal(payload._replyto, 'alex@agency.co');
+  assert.equal(
+    payload._subject,
+    'Portfolio Inquiry: WordPress Engineering Team Lead Role — Alex Morgan'
+  );
+  assert.equal(payload.engagementType, 'WordPress Engineering Team Lead Role');
+  assert.equal(payload.message, 'Looking for a Team Lead for our WooCommerce platform.');
+  assert.equal(payload._gotcha, '');
+});
+
+test('parseFormspreeError extracts detailed messages and sensible fallbacks', () => {
+  assert.equal(
+    parseFormspreeError(422, {
+      errors: [{ field: 'email', message: 'should be an email' }],
+    }),
+    'should be an email'
+  );
+  assert.equal(
+    parseFormspreeError(400, { error: 'Form submission rejected.' }),
+    'Form submission rejected.'
+  );
+  assert.match(parseFormspreeError(429, null), /Too many inquiries/i);
+  assert.match(parseFormspreeError(500, null), /Unable to send your inquiry/i);
 });

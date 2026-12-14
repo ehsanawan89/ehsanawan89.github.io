@@ -1,7 +1,13 @@
-import { CheckCircle2, MapPin } from 'lucide-react';
-import { FormEvent, useState } from 'react';
+import { AlertCircle, CheckCircle2, Loader2, MapPin } from 'lucide-react';
+import { FormEvent, useRef, useState } from 'react';
 import { PROFILE } from '../data/projects';
-import { InquiryValidationErrors, validateInquiryForm } from '../utils/portfolio';
+import {
+  buildFormspreePayload,
+  FORMSPREE_ENDPOINT,
+  InquiryValidationErrors,
+  parseFormspreeError,
+  validateInquiryForm,
+} from '../utils/portfolio';
 
 const ENGAGEMENT_OPTIONS = [
   'WordPress Engineering Team Lead Role',
@@ -15,15 +21,24 @@ export function ContactSection() {
   const [email, setEmail] = useState('');
   const [engagementType, setEngagementType] = useState(ENGAGEMENT_OPTIONS[0]);
   const [message, setMessage] = useState('');
+  const [gotcha, setGotcha] = useState('');
   const [errors, setErrors] = useState<InquiryValidationErrors>({});
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submittingRef = useRef(false);
   const [submittedSummary, setSubmittedSummary] = useState<{
     name: string;
     email: string;
     engagementType: string;
   } | null>(null);
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    if (submittingRef.current || isSubmitting) {
+      return;
+    }
+
     const validation = validateInquiryForm({
       name,
       email,
@@ -33,15 +48,65 @@ export function ContactSection() {
 
     if (!validation.valid) {
       setErrors(validation.errors);
+      setSubmitError(null);
+      return;
+    }
+
+    // Honeypot check: silently ignore automated bot submissions without calling Formspree.
+    if (gotcha.trim().length > 0) {
       return;
     }
 
     setErrors({});
-    setSubmittedSummary({
-      name: name.trim(),
-      email: email.trim(),
+    setSubmitError(null);
+    submittingRef.current = true;
+    setIsSubmitting(true);
+
+    const payload = buildFormspreePayload({
+      name,
+      email,
       engagementType,
+      message,
+      gotcha,
     });
+
+    try {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const responseBody: unknown = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        setSubmitError(parseFormspreeError(response.status, responseBody));
+        return;
+      }
+
+      setSubmittedSummary({
+        name: payload.name,
+        email: payload.email,
+        engagementType: payload.engagementType,
+      });
+
+      // Clear all form fields only after Formspree confirms successful submission.
+      setName('');
+      setEmail('');
+      setEngagementType(ENGAGEMENT_OPTIONS[0]);
+      setMessage('');
+      setGotcha('');
+    } catch {
+      setSubmitError(
+        'Network error while sending your inquiry. Please check your connection and try again.'
+      );
+    } finally {
+      submittingRef.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {
@@ -49,7 +114,9 @@ export function ContactSection() {
     setEmail('');
     setEngagementType(ENGAGEMENT_OPTIONS[0]);
     setMessage('');
+    setGotcha('');
     setErrors({});
+    setSubmitError(null);
     setSubmittedSummary(null);
   };
 
@@ -102,21 +169,21 @@ export function ContactSection() {
                 <div className="py-6" role="status" aria-live="polite">
                   <div className="flex items-center gap-2.5 text-[#1E6B52]">
                     <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
-                    <span className="text-sm font-semibold">Inquiry Prepared</span>
+                    <span className="text-sm font-semibold">Inquiry Sent</span>
                   </div>
                   <h3 className="font-display mt-3 text-2xl font-medium text-[#111F1B]">
                     Thank you, {submittedSummary.name}.
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-[#4B5A54]">
-                    Your brief regarding{' '}
+                    Your inquiry regarding{' '}
                     <span className="font-medium text-[#111F1B]">
                       {submittedSummary.engagementType}
                     </span>{' '}
-                    from{' '}
+                    has been delivered, and replies will be sent to{' '}
                     <span className="font-mono text-xs text-[#111F1B]">
                       {submittedSummary.email}
-                    </span>{' '}
-                    has been recorded for review.
+                    </span>
+                    .
                   </p>
                   <button
                     type="button"
@@ -127,7 +194,25 @@ export function ContactSection() {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                <form
+                  action={FORMSPREE_ENDPOINT}
+                  method="POST"
+                  onSubmit={handleSubmit}
+                  noValidate
+                  className="space-y-5"
+                >
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="inquiry-gotcha">Leave this field empty</label>
+                    <input
+                      id="inquiry-gotcha"
+                      name="_gotcha"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={gotcha}
+                      onChange={(e) => setGotcha(e.target.value)}
+                    />
+                  </div>
                   <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                     <div>
                       <label
@@ -140,12 +225,13 @@ export function ContactSection() {
                         id="inquiry-name"
                         name="name"
                         type="text"
+                        disabled={isSubmitting}
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         aria-invalid={Boolean(errors.name)}
                         aria-describedby={errors.name ? 'inquiry-name-error' : undefined}
                         placeholder="Jane Doe"
-                        className="mt-1.5 w-full rounded-lg border border-[#DCE2DE] bg-[#F7F8F7] px-3.5 py-2.5 text-sm text-[#111F1B] placeholder:text-[#64736D] transition-colors focus:border-[#1E6B52] focus:bg-white focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-[#DCE2DE] bg-[#F7F8F7] px-3.5 py-2.5 text-sm text-[#111F1B] placeholder:text-[#64736D] transition-colors focus:border-[#1E6B52] focus:bg-white focus:outline-none disabled:cursor-not-allowed disabled:opacity-70"
                       />
                       {errors.name && (
                         <p
@@ -169,12 +255,13 @@ export function ContactSection() {
                         id="inquiry-email"
                         name="email"
                         type="email"
+                        disabled={isSubmitting}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         aria-invalid={Boolean(errors.email)}
                         aria-describedby={errors.email ? 'inquiry-email-error' : undefined}
                         placeholder="jane@company.com"
-                        className="mt-1.5 w-full rounded-lg border border-[#DCE2DE] bg-[#F7F8F7] px-3.5 py-2.5 text-sm text-[#111F1B] placeholder:text-[#64736D] transition-colors focus:border-[#1E6B52] focus:bg-white focus:outline-none"
+                        className="mt-1.5 w-full rounded-lg border border-[#DCE2DE] bg-[#F7F8F7] px-3.5 py-2.5 text-sm text-[#111F1B] placeholder:text-[#64736D] transition-colors focus:border-[#1E6B52] focus:bg-white focus:outline-none disabled:cursor-not-allowed disabled:opacity-70"
                       />
                       {errors.email && (
                         <p
@@ -198,9 +285,10 @@ export function ContactSection() {
                     <select
                       id="inquiry-type"
                       name="engagementType"
+                      disabled={isSubmitting}
                       value={engagementType}
                       onChange={(e) => setEngagementType(e.target.value)}
-                      className="mt-1.5 w-full rounded-lg border border-[#DCE2DE] bg-[#F7F8F7] px-3.5 py-2.5 text-sm text-[#111F1B] transition-colors focus:border-[#1E6B52] focus:bg-white focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-[#DCE2DE] bg-[#F7F8F7] px-3.5 py-2.5 text-sm text-[#111F1B] transition-colors focus:border-[#1E6B52] focus:bg-white focus:outline-none disabled:cursor-not-allowed disabled:opacity-70"
                     >
                       {ENGAGEMENT_OPTIONS.map((option) => (
                         <option key={option} value={option}>
@@ -221,12 +309,13 @@ export function ContactSection() {
                       id="inquiry-message"
                       name="message"
                       rows={4}
+                      disabled={isSubmitting}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       aria-invalid={Boolean(errors.message)}
                       aria-describedby={errors.message ? 'inquiry-message-error' : undefined}
                       placeholder="Share details on your WordPress stack, team size, or delivery timeline..."
-                      className="mt-1.5 w-full rounded-lg border border-[#DCE2DE] bg-[#F7F8F7] px-3.5 py-2.5 text-sm text-[#111F1B] placeholder:text-[#64736D] transition-colors focus:border-[#1E6B52] focus:bg-white focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-[#DCE2DE] bg-[#F7F8F7] px-3.5 py-2.5 text-sm text-[#111F1B] placeholder:text-[#64736D] transition-colors focus:border-[#1E6B52] focus:bg-white focus:outline-none disabled:cursor-not-allowed disabled:opacity-70"
                     />
                     {errors.message && (
                       <p
@@ -239,12 +328,27 @@ export function ContactSection() {
                     )}
                   </div>
 
+                  {submitError && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2.5 rounded-lg border border-[#FECDCA] bg-[#FEF3F2] px-3.5 py-2.5 text-xs font-medium text-[#B42318]"
+                    >
+                      <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                      <span>{submitError}</span>
+                    </div>
+                  )}
+
                   <div className="flex items-center justify-end pt-1">
                     <button
                       type="submit"
-                      className="rounded-lg bg-[#111F1B] px-5 py-2.5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#1E6B52] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E6B52]"
+                      disabled={isSubmitting}
+                      aria-busy={isSubmitting}
+                      className="inline-flex items-center gap-2 rounded-lg bg-[#111F1B] px-5 py-2.5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#1E6B52] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E6B52] disabled:cursor-not-allowed disabled:opacity-70"
                     >
-                      Send Inquiry
+                      {isSubmitting && (
+                        <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                      )}
+                      <span>{isSubmitting ? 'Sending Inquiry...' : 'Send Inquiry'}</span>
                     </button>
                   </div>
                 </form>
